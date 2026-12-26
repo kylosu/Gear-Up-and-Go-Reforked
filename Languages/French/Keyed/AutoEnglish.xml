@@ -2,4 +2,6 @@
 <LanguageData>
 	<TD.SettingBetterPawnControlCustom>(Faites un clic droit sur le bouton pour choisir plutôt une politique dans un menu déroulant)</TD.SettingBetterPawnControlCustom>
 	<TD.GearUpPolicySetAlertLabel>Politique de combat</TD.GearUpPolicySetAlertLabel>
+	<TD.GearUpTooManySteps>{0} n'a pas pu finir de s'équiper. Gear Up and Go s'est arrêté après {1} étapes.</TD.GearUpTooManySteps>
+	<TD.GearUpStuck>{0} n'a pas pu finir de s'équiper. Gear Up and Go s'est arrêté car la même étape se répétait : {1}.</TD.GearUpStuck>
 </LanguageData>

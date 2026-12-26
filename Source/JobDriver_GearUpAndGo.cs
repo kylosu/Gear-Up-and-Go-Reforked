@@ -26,12 +26,13 @@ namespace GearUpAndGo
 
 				if (iteration >= GearUpJobPlanner.MaxIterations)
 				{
-					GearUpJobPlanner.Reject(pawn, $"{pawn.LabelShort} could not finish gearing up. Gear Up and Go stopped to avoid repeating jobs.");
+					GearUpJobPlanner.Reject(pawn, "TD.GearUpTooManySteps".Translate(pawn.LabelShort, GearUpJobPlanner.MaxIterations));
 					return;
 				}
 
 				if (iteration == 0)
 				{
+					GearUpRepeatGuard.Reset(pawn);
 					Job outfitStandJob = OutfitStandsPlusIntegration.TryCreateUseStandJob(pawn);
 					if (outfitStandJob != null)
 					{
@@ -43,6 +44,12 @@ namespace GearUpAndGo
 				Job gearJob = GearUpJobPlanner.NextGearJob(pawn);
 				if (gearJob != null)
 				{
+					if (GearUpRepeatGuard.IsStuck(pawn, gearJob))
+					{
+						GearUpJobPlanner.Reject(pawn, "TD.GearUpStuck".Translate(pawn.LabelShort, gearJob.targetA.Thing?.LabelShort ?? gearJob.def.defName));
+						return;
+					}
+
 					GearUpJobQueue.QueueNextGearPass(pawn, gearJob, target, iteration + 1);
 					return;
 				}

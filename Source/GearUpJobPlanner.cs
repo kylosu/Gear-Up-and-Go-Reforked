@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -11,7 +12,7 @@ namespace GearUpAndGo
 {
 	internal static class GearUpJobPlanner
 	{
-		public const int MaxIterations = 16;
+		public const int MaxIterations = 64;
 
 		private static readonly JobGiver_OptimizeApparel fallbackApparelOptimizer = new JobGiver_OptimizeApparel();
 		private static readonly Type ceLoadoutGiverType;
@@ -120,6 +121,44 @@ namespace GearUpAndGo
 		{
 			if (pawn?.Faction == Faction.OfPlayer)
 				Messages.Message(message, MessageTypeDefOf.RejectInput, historical: false);
+		}
+	}
+
+	// Tells a gear job that keeps failing from a long but working change of clothes.
+	internal static class GearUpRepeatGuard
+	{
+		// A job can fail once for a passing reason, such as another pawn reserving the item first.
+		private const int MaxSameJobInARow = 3;
+
+		private class LastGearJob
+		{
+			public JobDef def;
+			public LocalTargetInfo target;
+			public int timesInARow;
+		}
+
+		private static readonly ConditionalWeakTable<Pawn, LastGearJob> lastGearJobs = new ConditionalWeakTable<Pawn, LastGearJob>();
+
+		public static void Reset(Pawn pawn)
+		{
+			lastGearJobs.Remove(pawn);
+		}
+
+		public static bool IsStuck(Pawn pawn, Job gearJob)
+		{
+			LastGearJob last = lastGearJobs.GetOrCreateValue(pawn);
+			if (last.def == gearJob.def && last.target == gearJob.targetA)
+			{
+				last.timesInARow++;
+			}
+			else
+			{
+				// Copy the values: the game reuses finished Job objects.
+				last.def = gearJob.def;
+				last.target = gearJob.targetA;
+				last.timesInARow = 1;
+			}
+			return last.timesInARow >= MaxSameJobInARow;
 		}
 	}
 

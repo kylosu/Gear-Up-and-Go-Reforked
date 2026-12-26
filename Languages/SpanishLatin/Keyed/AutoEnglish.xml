@@ -3,4 +3,6 @@
 	<TD.SettingBetterPawnControlCustom>(O haz clic derecho en el botón para elegir una política en un menú desplegable)</TD.SettingBetterPawnControlCustom>
 	<TD.GearUpPolicySetAlert>Gear Up And Go estableció la política de Better Pawn Control para la batalla.\n\nHaz clic para volver a la política anterior</TD.GearUpPolicySetAlert>
 	<TD.GearUpPolicySetAlertLabel>Política de batalla</TD.GearUpPolicySetAlertLabel>
+	<TD.GearUpTooManySteps>{0} no pudo terminar de equiparse. Gear Up and Go se detuvo después de {1} pasos.</TD.GearUpTooManySteps>
+	<TD.GearUpStuck>{0} no pudo terminar de equiparse. Gear Up and Go se detuvo porque se repetía el mismo paso: {1}.</TD.GearUpStuck>
 </LanguageData>

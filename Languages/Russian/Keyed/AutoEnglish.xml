@@ -3,4 +3,6 @@
 	<TD.SettingBetterPawnControlCustom>(Или щёлкните по кнопке правой кнопкой мыши, чтобы выбрать политику из выпадающего меню)</TD.SettingBetterPawnControlCustom>
 	<TD.GearUpPolicySetAlert>Gear Up And Go установил боевую политику Better Pawn Control.\n\nЩёлкните, чтобы вернуть предыдущую политику</TD.GearUpPolicySetAlert>
 	<TD.GearUpPolicySetAlertLabel>Боевая политика</TD.GearUpPolicySetAlertLabel>
+	<TD.GearUpTooManySteps>{0} не может закончить экипировку. Gear Up and Go остановлен, выполнено шагов: {1}.</TD.GearUpTooManySteps>
+	<TD.GearUpStuck>{0} не может закончить экипировку. Gear Up and Go остановлен, так как повторялся один и тот же шаг: {1}.</TD.GearUpStuck>
 </LanguageData>

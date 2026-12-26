@@ -17,10 +17,11 @@ namespace GearUpAndGo.DevTests;
 public class GearBatch : Batch
 {
     private const string HarmonyId = "uuugggg.rimworld.GearUpAndGo.main";
-    private const int IterationCap = 16; // GearUpJobPlanner.MaxIterations (internal).
+    private const int IterationCap = 64; // GearUpJobPlanner.MaxIterations (internal).
     private const int GearTicks = 6000;
 
-    private static readonly string[] TextKeys = { "TD.GearAndGo", "TD.GearAndGoDesc", "TD.GearUpAndGoSettingsName", "TD.GearUpPolicySetAlert" };
+    private static readonly string[] TextKeys = { "TD.GearAndGo", "TD.GearAndGoDesc", "TD.GearUpAndGoSettingsName", "TD.GearUpPolicySetAlert",
+        "TD.GearUpPolicySetAlertLabel", "TD.GearUpTooManySteps", "TD.GearUpStuck" };
     private static readonly string[] Textures = { "CommandGearUpAndGo", "CommandGearUpAndGoActive" };
 
     public override string Id => "guag-gear";

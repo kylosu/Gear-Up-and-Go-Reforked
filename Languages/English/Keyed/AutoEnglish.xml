@@ -9,4 +9,5 @@
 	<TD.SettingBetterPawnControlRemembered>The last policy is remembered, so shift-clicking the button will reset it</TD.SettingBetterPawnControlRemembered>
 	<TD.GearUpPolicySetAlert>Gear Up And Go has set Better Pawn Control Policy for a battle.\n\nClick to reset to previous policy</TD.GearUpPolicySetAlert>
 	
+	<TD.GearUpPolicySetAlertLabel>Battle policy on</TD.GearUpPolicySetAlertLabel>
 </LanguageData>

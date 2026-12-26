@@ -14,7 +14,7 @@ namespace GearUpAndGo.DevTests;
 // saved yet.
 // Mechanical setup: Command_GearUpAndGo.Go reads Event.current and the selection, so the cases mirror it: GearUpPolicyComp.Set
 // with an explicit preset name (the right-click menu's path), then the GearUpAndGo job ordered directly. Restoring calls
-// Command_GearUpAndGo.End, which the alert click and Shift-click run. The targeter, right-click menu, Alt and the mod-settings
+// Alert_GearedUp.OnClick, which the mod's own icon and UI mods that redraw alerts both run. The targeter, right-click menu, Alt and the mod-settings
 // default preset are not exercised. BPC's own presets are set up through its Assign-tab flow (save, then load), by reflection.
 public class BpcBatch : Batch
 {
@@ -180,7 +180,7 @@ public class BpcBatch : Batch
 
         // Restore, as the alert click does: BPC returns to the previous preset with the outfit the colonist had at the switch, which
         // Gear & Go saved into that preset before switching.
-        Command_GearUpAndGo.End();
+        HarmonyLib.AccessTools.Method(typeof(Alert_GearedUp), "OnClick").Invoke(new Alert_GearedUp(), null);
         bool restored = bpc.Label(bpc.Active) == before && Outfit(pawn) == ChangedOutfit && !comp.IsOn();
         ctx.Begin("guag.bpc-restore").Expect("activePolicy", before).Expect("outfit", ChangedOutfit).Expect("switchOn", false).Subject(pawn)
             .Observe("activePolicy", bpc.Label(bpc.Active)).Observe("outfit", Outfit(pawn)).Observe("switchOn", comp.IsOn())

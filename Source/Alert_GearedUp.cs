@@ -12,12 +12,19 @@ namespace GearUpAndGo
 	{
 		public Alert_GearedUp()
 		{
+			this.defaultLabel = "TD.GearUpPolicySetAlertLabel".Translate();
 			this.defaultExplanation = "TD.GearUpPolicySetAlert".Translate() ;
 		}
 
 		public override AlertReport GetReport()
 		{
 			return GearUpPolicyComp.Instance?.IsOn() == true;
+		}
+
+		// UI mods can draw alerts themselves and skip DrawAt, but they still call OnClick.
+		protected override void OnClick()
+		{
+			GearUpPolicyComp.Instance?.Revert();
 		}
 
 		private const float Padding = 6f;
@@ -34,7 +41,7 @@ namespace GearUpAndGo
 			}
 			if (Widgets.ButtonInvisible(rect, false))
 			{
-				GearUpPolicyComp.Instance?.Revert();
+				OnClick();
 			}
 			return rect;
 		}

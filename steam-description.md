@@ -4,9 +4,9 @@ Gear Up and Go Reforked adds a Gear & Go command. Select colonists, press it, pi
 
 With Better Pawn Control installed, the command can switch to a battle preset first and restore the previous one afterward. Without it, or if the preset can't be found, the pawns still gear up and go.
 
-[b]Mod version:[/b] 1.0.4
+[b]Mod version:[/b] 1.0.5
 [b]Game versions:[/b] RimWorld 1.6 and 1.7
-[b]Languages:[/b] English, Français (French), 한국어 (Korean), Русский (Russian), Español (Spanish), Español latinoamericano (Latin American Spanish)
+[b]Languages:[/b] English, 简体中文 (Simplified Chinese), Français (French), 한국어 (Korean), Русский (Russian), Español (Spanish), Español latinoamericano (Latin American Spanish)
 
 [h2]Changes from the original[/h2]
 

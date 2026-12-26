@@ -38,7 +38,7 @@ The compatibility patch was deployed successfully on 2026-09-05. The Release bui
 - **`guag.defs`:** the job def, English text keys, command textures, the `Pawn.GetGizmos` patch and `GearUpPolicyComp` all load.
 - **`guag.gizmo`:** a player-controlled colonist shows the Gear & Go command.
 - **`guag.gear-and-go`:** a naked colonist ordered to a destination equips a nearby duster first, then drafts and arrives within 3 cells.
-- **`guag.iteration-cap`:** a pass at the 16-iteration cap stops without drafting, moving or requeueing.
+- **`guag.iteration-cap`:** a pass at the 64-iteration cap stops without drafting, moving or requeueing.
 - **`guag.reload`:** the geared colonist and the policy component survive a save and reload.
 
 The cases are mechanical. They order the command's job directly and do not click the gizmo or the targeter. They run on the `default` mod set without Better Pawn Control, so no policy switch is covered.
@@ -50,7 +50,7 @@ Batch `guag-bpc` runs on the `bpc` mod set: Harmony, Core, Better Pawn Control F
 - **`guag.bpc-switch`:** asking for the battle preset with a name in different case activates it, applies its outfit and remembers the previous preset.
 - **`guag.bpc-gear`:** under the battle preset the colonist equips a duster, drafts and arrives. Only the battle outfit allows the duster.
 - **`guag.bpc-reload`:** the switch, the remembered preset and BPC's active battle preset survive a save and reload.
-- **`guag.bpc-restore`:** `Command_GearUpAndGo.End` (the alert click and Shift-click) returns BPC to the previous preset and turns the switch off. The colonist gets back the outfit it had at the switch, a change BPC hadn't saved yet, because Gear & Go saves the current state before switching.
+- **`guag.bpc-restore`:** `Alert_GearedUp.OnClick` (the alert click, including in UI mods that redraw alerts) returns BPC to the previous preset and turns the switch off. The colonist gets back the outfit it had at the switch, a change BPC hadn't saved yet, because Gear & Go saves the current state before switching.
 
 These cases are also mechanical. `Command_GearUpAndGo.Go` reads `Event.current` and the selection, so the batch calls `GearUpPolicyComp.Set` with an explicit preset name, as the right-click menu does, and then orders the job. It doesn't exercise the targeter, the right-click menu, Alt or the mod-settings default preset. BPC's presets are set up through its own Assign-tab flow (save, then load), reached by reflection. BPC's installed copy must match its own repository; the launcher checks only the mod under test, so compare it before a run. `run-all` loads the union of both sets, so there `guag-gear` also runs with BPC loaded.
 
@@ -60,6 +60,8 @@ Run these from the repository root:
 dotnet build DevTests/GearUpAndGo.DevTests.csproj -c Release
 python tools/guag_test.py run guag-gear --seed 1
 python tools/guag_test.py run guag-bpc --seed 1
+python tools/guag_test.py close-session
+python tools/guag_test.py run perf --mods perf
 python tools/guag_test.py close-session
 python tools/guag_test.py release-check
 ```
@@ -94,3 +96,11 @@ The installed mod must match the current `Assemblies/GearUpAndGo.dll`, so run `d
 ### 2026-11-09 full mod list
 
 - **`--mods full`, run `20261109-193946-run-all-s1`:** 11 of 11 gameplay cases passed (`guag-gear` and `guag-bpc`), plus 13 of 13 runner self-checks. The player's active list (1,534 mods, 386 settings files) was loaded in the isolated save-data folder; the player's own ModsConfig and settings were not written. Another mod generated a 126x384 map instead of 75x75, and the batches adapted. Command: `python tools/<prefix>_test.py run run-all --mods full --seed 1 --timeout 2400`.
+
+### 2026-12-26 alert click and gear limit
+
+- **Environment:** RimWorld 1.7.5041 rev1065, seed 1, isolated save-data folder, deployed with `deploy.ps1`.
+- **`20261226-210710-guag-gear-s1-16aa8b8b`:** 5 of 5 passed with the cap at 64.
+- **`20261226-210735-guag-bpc-s1-166dc97d`:** 6 of 6 passed. `guag.bpc-restore` now restores through `Alert_GearedUp.OnClick`.
+- **Not covered:** the alert drawn by [LFS] UI Rethemed - Notifications (its call to `OnClick` was read in the decompiled 1.7 DLL), the stop after the same gear job comes up three times in a row, an outfit change longer than 16 steps, and Combat Extended.
+- **Release build 1.0.5:** `20261226-213251-guag-gear-s1-5e31e31f` passed 5 of 5, `20261226-213305-guag-bpc-s1-6e22aad8` passed 6 of 6 and `20261226-213319-perf-s1-ce3a6bbe` measured 0 ms/tick on a bare colony. `release-check` passed and warned that there are no targeted `perf.*` cases.

@@ -2,6 +2,24 @@
 
 Always update this file when changing the mod. Add the newest entry at the top with the date, a short summary, and build/deploy status.
 
+## 2026-12-26 (1.0.5)
+
+### Added
+
+- Added Simplified Chinese.
+
+### Changed
+
+- Raised the limit on gear steps per order from 16 to 64, so colonists with many clothing layers or a long Combat Extended loadout can finish changing.
+- Changed Gear & Go to stop early only when the same gear step comes up three times in a row. The message now names the item.
+- Added a label to the alert shown while a battle policy is active.
+
+### Fixed
+
+- Fixed the alert doing nothing when clicked while [LFS] UI Rethemed - Notifications is active. Clicking it restores the previous Better Pawn Control policy again.
+- Fixed the alert turning on when the requested Better Pawn Control preset does not exist.
+- Fixed restoring the previous Better Pawn Control preset losing outfit changes made just before the switch.
+
 ## 2026-10-14
 
 ### Changed

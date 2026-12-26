@@ -21,7 +21,7 @@ public class GearBatch : Batch
     private const int GearTicks = 6000;
 
     private static readonly string[] TextKeys = { "TD.GearAndGo", "TD.GearAndGoDesc", "TD.GearUpAndGoSettingsName", "TD.GearUpPolicySetAlert",
-        "TD.GearUpPolicySetAlertLabel", "TD.GearUpTooManySteps", "TD.GearUpStuck" };
+        "TD.GearUpPolicySetAlertLabel", "TD.GearUpTooManySteps", "TD.GearUpStuck", "TD.GearUpInvalidTarget", "TD.GearUpCannotReach" };
     private static readonly string[] Textures = { "CommandGearUpAndGo", "CommandGearUpAndGoActive" };
 
     public override string Id => "guag-gear";

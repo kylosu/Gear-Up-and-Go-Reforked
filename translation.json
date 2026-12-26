@@ -1,0 +1,5 @@
+{
+  "keyPrefix": "TD.",
+  "hardcodedCheck": true,
+  "languages": ["ChineseSimplified", "Russian"]
+}

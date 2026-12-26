@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<TD.GearAndGo>整装出发</TD.GearAndGo>
+	<TD.GearAndGoDesc>获取装备、征召，然后前往指定位置。\n\n如果你使用 Better Pawn Control，还会切换到相应方案（在设置中指定名称）。\n右键点击可从下拉菜单中选择方案\n\n按住 Shift 点击可恢复之前的 Better Pawn Control 方案。\n\n选择目标时按住 Alt 点击，不会切换 Better Pawn Control 方案。\n选择目标时按住 Shift 点击，可将命令加入队列。</TD.GearAndGoDesc>
+	<TD.GearUpAndGoSettingsName>Gear Up And Go</TD.GearUpAndGoSettingsName>
+	<TD.SettingBetterPawnControlPolicy>如果你使用 Better Pawn Control，点击按钮时切换到此方案：</TD.SettingBetterPawnControlPolicy>
+	<TD.SettingBetterPawnControlCustom>（也可以右键点击按钮，从下拉菜单中选择方案）</TD.SettingBetterPawnControlCustom>
+	<TD.SettingBetterPawnControlRemembered>会记住上一个方案，按住 Shift 点击按钮即可恢复</TD.SettingBetterPawnControlRemembered>
+	<TD.GearUpPolicySetAlert>Gear Up And Go 已将 Better Pawn Control 切换到战斗方案。\n\n点击可恢复之前的方案</TD.GearUpPolicySetAlert>
+	<TD.GearUpPolicySetAlertLabel>战斗方案已启用</TD.GearUpPolicySetAlertLabel>
+	<TD.GearUpTooManySteps>{0} 未能完成整装。Gear Up and Go 在 {1} 步后停止。</TD.GearUpTooManySteps>
+	<TD.GearUpStuck>{0} 未能完成整装。同一步骤不断重复，Gear Up and Go 已停止：{1}。</TD.GearUpStuck>
+	<TD.GearUpInvalidTarget>Gear Up and Go 的目标无效。</TD.GearUpInvalidTarget>
+	<TD.GearUpCannotReach>{0} 无法到达 Gear Up and Go 的目标位置。</TD.GearUpCannotReach>
+</LanguageData>

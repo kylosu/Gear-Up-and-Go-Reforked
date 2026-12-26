@@ -41,7 +41,7 @@ namespace GearUpAndGo
 
 			if (!target.IsValid || !target.Cell.IsValid || !target.Cell.InBounds(pawn.Map))
 			{
-				Reject(pawn, "Gear Up and Go target is invalid.");
+				Reject(pawn, "TD.GearUpInvalidTarget".Translate());
 				return false;
 			}
 

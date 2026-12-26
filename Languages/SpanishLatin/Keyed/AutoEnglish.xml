@@ -5,4 +5,6 @@
 	<TD.GearUpPolicySetAlertLabel>Política de batalla</TD.GearUpPolicySetAlertLabel>
 	<TD.GearUpTooManySteps>{0} no pudo terminar de equiparse. Gear Up and Go se detuvo después de {1} pasos.</TD.GearUpTooManySteps>
 	<TD.GearUpStuck>{0} no pudo terminar de equiparse. Gear Up and Go se detuvo porque se repetía el mismo paso: {1}.</TD.GearUpStuck>
+	<TD.GearUpInvalidTarget>El destino de Gear Up and Go no es válido.</TD.GearUpInvalidTarget>
+	<TD.GearUpCannotReach>{0} no puede llegar al destino de Gear Up and Go.</TD.GearUpCannotReach>
 </LanguageData>

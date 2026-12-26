@@ -1,4 +1,15 @@
 {
+ "DefInjected:JobDef:GearUpAndGo.reportString": "gearing up and going to TargetA.",
+ "Keyed:TD.GearAndGo": "Gear & Go",
+ "Keyed:TD.GearAndGoDesc": "Get gear, draft, then go to the targeted location.\\n\\nIf you are using Better Pawn Control, this will also set the policy (named in settings).\\nRight-click to set policy from a dropdown menu instead\\n\\nShift-click to reset Better Pawn Control policy.\\n\\nAlt-click when targeting it won't set Better Pawn Control Policy.\\nShift-click when targeting and it queues up the command.",
+ "Keyed:TD.GearUpAndGoSettingsName": "Gear Up And Go",
+ "Keyed:TD.GearUpCannotReach": "{0} cannot reach the Gear Up and Go target.",
+ "Keyed:TD.GearUpInvalidTarget": "Gear Up and Go target is invalid.",
  "Keyed:TD.GearUpPolicySetAlert": "Gear Up And Go has set Better Pawn Control Policy for a battle.\\n\\nClick to reset to previous policy",
- "Keyed:TD.SettingBetterPawnControlCustom": "(Right-click the button to select a policy from a dropdown menu instead)"
+ "Keyed:TD.GearUpPolicySetAlertLabel": "Battle policy on",
+ "Keyed:TD.GearUpStuck": "{0} could not finish gearing up. Gear Up and Go stopped because the same step kept repeating: {1}.",
+ "Keyed:TD.GearUpTooManySteps": "{0} could not finish gearing up. Gear Up and Go stopped after {1} steps.",
+ "Keyed:TD.SettingBetterPawnControlCustom": "(Right-click the button to select a policy from a dropdown menu instead)",
+ "Keyed:TD.SettingBetterPawnControlPolicy": "If you're using Better Pawn Control, set this policy when you click the button:",
+ "Keyed:TD.SettingBetterPawnControlRemembered": "The last policy is remembered, so shift-clicking the button will reset it"
 }

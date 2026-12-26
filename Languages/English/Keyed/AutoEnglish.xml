@@ -12,4 +12,6 @@
 	<TD.GearUpPolicySetAlertLabel>Battle policy on</TD.GearUpPolicySetAlertLabel>
 	<TD.GearUpTooManySteps>{0} could not finish gearing up. Gear Up and Go stopped after {1} steps.</TD.GearUpTooManySteps>
 	<TD.GearUpStuck>{0} could not finish gearing up. Gear Up and Go stopped because the same step kept repeating: {1}.</TD.GearUpStuck>
+	<TD.GearUpInvalidTarget>Gear Up and Go target is invalid.</TD.GearUpInvalidTarget>
+	<TD.GearUpCannotReach>{0} cannot reach the Gear Up and Go target.</TD.GearUpCannotReach>
 </LanguageData>

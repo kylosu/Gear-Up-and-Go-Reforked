@@ -57,7 +57,7 @@ namespace GearUpAndGo
 				Job gotoJob = GearUpJobPlanner.FinalGotoJob(pawn, target);
 				if (gotoJob == null)
 				{
-					GearUpJobPlanner.Reject(pawn, $"{pawn.LabelShort} cannot reach the Gear Up and Go target.");
+					GearUpJobPlanner.Reject(pawn, "TD.GearUpCannotReach".Translate(pawn.LabelShort));
 					return;
 				}
 
